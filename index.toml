@@ -1,8 +1,8 @@
 # RockRobot3 装配单索引（ADR-0034 裁定 3）
 # 每份装配单一条 [[profile]]：name/kind/mode/machine/file。
 # kind：reference（参考机）| product（产品机）| rig（台架组合）| variant（裁剪变体）
-# mode：host | rtos（与 hardware/index.toml 同口径）
-# file：相对本目录的装配单路径；machine：对应 hardware/machines/<machine>.toml。
+# mode：host | rtos（与 rock3-hardware/index.toml 同口径）
+# file：相对本目录的装配单路径；machine：对应 rock3-hardware/machines/<machine>.toml。
 schema = 1
 
 [[profile]]

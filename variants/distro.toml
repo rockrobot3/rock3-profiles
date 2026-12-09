@@ -1,5 +1,5 @@
 # RockRobot3 装配单：distro 机型（发行版快路轨，0.0.2 T5 / ADR-0013 裁定 3）
-# 纯数据、零逻辑，门禁与 profiles/default.toml 完全同一套（ADR-0012 裁定 5② 查册门）。
+# 纯数据、零逻辑，门禁与 rock3-profiles/default.toml 完全同一套（ADR-0012 裁定 5② 查册门）。
 # 快路 payload 含五个 Rust 模块（aarch64-musl 交叉面不含 brain：ureq+rustls(ring)
 # 需目标 C 工具链）；brain 自 0.0.8 批N32 起为 Rust（Python 承载已退役）——Pi 档由
 # build-onboard.sh 板上原生构建后并包，Buildroot 轨由镜像构建用同源工具链交叉构建。
@@ -31,12 +31,12 @@ hal_backend = "linux"
 [platform]
 # 平台档位（ADR-0018 修订 1）：与 default 同一块参考机 = host。取值依据同 default 注释。
 tier = "host"
-# 平台事实表外键（§4.6，批N1 基-22）：与 default 同一块 RK3566（hardware/soc/
+# 平台事实表外键（§4.6，批N1 基-22）：与 default 同一块 RK3566（rock3-hardware/soc/
 # rk3566.toml，演练实例——status.md 敞口在案）。
 chip = "rk3566"
 
 [supplies]
-# 平台供给声明：与 profiles/default.toml 同板同值（注释见 default——
+# 平台供给声明：与 rock3-profiles/default.toml 同板同值（注释见 default——
 # watchdog_timeout_ms 平台兜底、tick_period_ms 对齐 rrd tick 生产真值、
 # 时序两位为声明预算位，对账归 0.0.6 点验矩阵）。
 watchdog_present = true
@@ -113,7 +113,7 @@ not_applicable = true
 "cognition.tts" = "rr3-brain"
 
 [hardware]
-# 非引脚键直给（schema 3，增补轮六 §4.2）：键位语义与取值同 profiles/default.toml
+# 非引脚键直给（schema 3，增补轮六 §4.2）：键位语义与取值同 rock3-profiles/default.toml
 # 注释（runbook 件 4）；引脚侧键已下移 [[pin]] 派生（门 n：[hardware] 出现引脚侧
 # 派生键即拒 boot）。alsa_device 用 CARD 名不钉卡号（卡号随枚举顺序可变）；"default"
 # 在无 pulse/pipewire 的发行版快路轨上映射 PulseAudio 插件 → open 失败（真板实测

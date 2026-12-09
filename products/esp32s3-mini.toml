@@ -1,5 +1,5 @@
 # RockRobot3 装配单：esp32s3-mini 机型（ESP32-S3 N16R8 微型形态，W1/T2）
-# 纯数据、零逻辑，门禁与 profiles/esp32-mini.toml 完全同一套（ADR-0012 裁定 5②
+# 纯数据、零逻辑，门禁与 rock3-profiles/esp32-mini.toml 完全同一套（ADR-0012 裁定 5②
 # 查册门；机型集 pin 在 rr-registry contract.rs，新增/删除本文件须同批改那条 pin）。
 #
 # 与 esp32-mini 的**唯一差异是芯片与线束**：形态语义（三格微型形态 F-B）、bindings、
@@ -10,14 +10,14 @@
 # 真值表同源：board/pins_s3.rs ↔ main.rs 具名装配 ↔ 本文件 [hardware]/[[pin]]。
 #
 # 板侧必须自己守住：限位 / 时限 / 饱和通告在板侧跑（桥断仍守护）。本文件只加数据，
-# 件码、对外主题、contracts/capability/slots.toml 零改动（功能守恒红线）。
+# 件码、对外主题、rock3-contracts/capability/slots.toml 零改动（功能守恒红线）。
 #
 # [os] 段缺省：route 轴（distro | buildroot）是 Linux 底座镜像路线，rtos 档不适用
 # （rrd 装载对 [os] 只收不读，与 esp32-mini 同口径）。
 #
 # 命名口径（2026-11-27 批118）：本文件是 S3 描述符的唯一实名。"esp32s3-solo" 是
 # 形态标签（单板全链运行方式，出现在 CI 产物名与证据 frontmatter），不另立
-# profiles/esp32s3-solo.toml——两个名字会在装载面变成第二真值。
+# rock3-profiles/esp32s3-solo.toml——两个名字会在装载面变成第二真值。
 
 schema_version = 5
 machine = "esp32s3-mini"
@@ -31,7 +31,7 @@ hal_backend = "esp32"
 [platform]
 # ESP32-S3 跑 RTOS 底座、经桥上主承载层 = rtos。
 tier = "rtos"
-# 平台事实表外键：校验按它选 hardware/soc/esp32s3.toml。
+# 平台事实表外键：校验按它选 rock3-hardware/soc/esp32s3.toml。
 chip = "esp32s3"
 
 [supplies]

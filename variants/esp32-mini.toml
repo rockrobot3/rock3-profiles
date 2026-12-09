@@ -1,11 +1,11 @@
 # RockRobot3 装配单：esp32-mini 机型（F-B 桥接微型形态，0.0.5 批K R3-D6 第二形态样例）
-# 纯数据、零逻辑，门禁与 profiles/default.toml 完全同一套（ADR-0012 裁定 5② 查册门；
+# 纯数据、零逻辑，门禁与 rock3-profiles/default.toml 完全同一套（ADR-0012 裁定 5② 查册门；
 # 机型集 pin 在 rr-registry contract.rs，新增/删除本文件须同批改那条 pin，C2 判据）。
-# 形态语义（docs/design/模块设计索引.md §10 F-B 行，理由以该行为准）：三格微型形态，
+# 形态语义（rock3-docs/design/模块设计索引.md §10 F-B 行，理由以该行为准）：三格微型形态，
 # 经桥上灌——只启用 audio.capture / audio.vad（rr3-sense）与 act.servo（rr3-act）；
 # 不启用 net.*（桥就是它的链路）、cognition.*（认知在 host）、ui.face/audio.playback
 # （无屏无喇叭）。证明的命题："裁剪 = 改数据"——本文件只加数据，件码、对外主题、
-# contracts/capability/slots.toml 一律零改动（功能守恒红线）。
+# rock3-contracts/capability/slots.toml 一律零改动（功能守恒红线）。
 # 板侧必须自己守住：限位 / 时限 / 饱和通告在板侧跑（桥断仍守护——"经桥不等于把安全
 # 托付给网络"的硬判据，见模块设计索引 §10）。板侧真跑的触发条件 = 0.0.7 轻承载档
 # 真板（ESP32-S3 硬件已齐，0.0.6 §5.4 BOM），本版只做装配演练
@@ -48,7 +48,7 @@ hal_backend = "esp32"
 [platform]
 # 平台档位（ADR-0018 修订 1 三档）：ESP32 跑 RTOS 底座、经桥上主承载层 = rtos。
 tier = "rtos"
-# 平台事实表外键（§4.6，批N1 基-22）：校验③④⑤⑧按它选 hardware/soc/esp32.toml
+# 平台事实表外键（§4.6，批N1 基-22）：校验③④⑤⑧按它选 rock3-hardware/soc/esp32.toml
 # （真形态实例，取值源 board.rs 引脚真值段 + 数据手册）。
 chip = "esp32"
 
@@ -57,7 +57,7 @@ chip = "esp32"
 # watchdog_feeder = "rr-core"：板侧无 rrd，平台看门狗由 rr-core::runtime 运行环喂
 # （本地守护输出格式 = 批K H6）。watchdog_timeout_ms 平台兜底宽于模块级
 # health.watchdog_timeout_ms = 10000；时序三位为**声明预算位**，与 0.0.7 板侧
-# 生产真值的对账归点验矩阵轻承载档行（architecture §12.6 / tools/ci/platform/matrix.sh）。
+# 生产真值的对账归点验矩阵轻承载档行（architecture §12.6 / rock3-tools/ci/platform/matrix.sh）。
 watchdog_present = true
 watchdog_timeout_ms = 15000
 watchdog_feeder = "rr-core"
@@ -138,7 +138,7 @@ cred_store = "nvs:rr3"
 
 [[pin]]
 # 板侧执行件 pan（水平）轴（SG90：LEDC0 通道 0、信号脚 32，0.0.6 §5.4 BOM）——物理绑定
-# 真值点（schema 3，增补轮六 §4.2），role 外键查册 contracts/capability/roles.toml。rtos 档
+# 真值点（schema 3，增补轮六 §4.2），role 外键查册 rock3-contracts/capability/roles.toml。rtos 档
 # rrd 不派生（controller 词形 ledc<N> 是板侧词表，host 档派生器不识别也不需要）；
 # 校验①照跑（role 在册 / per_instance=true ⇒ instance 必填 / direction 与角色一致）。
 role = "act.axis.pwm"
@@ -153,7 +153,7 @@ mux_group = []
 
 [[pin]]
 # tilt（俯仰）轴（LEDC0 通道 1、信号脚 33——main.rs channel1/gpio33 与 board.rs
-# 引脚真值段同源；批N3 件五：hardware/esp32-mini/axis/tilt.toml 的外键对账对象，
+# 引脚真值段同源；批N3 件五：rock3-hardware/esp32-mini/axis/tilt.toml 的外键对账对象，
 # 板侧双轴收敛时补齐，instance=tilt 与档案 pin 末段对账）。
 role = "act.axis.pwm"
 instance = "tilt"

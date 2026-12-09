@@ -1,5 +1,5 @@
 # RockRobot3 装配单：pi4b-solo 机型（Pi 4B 单板全链，W5-1）
-# 纯数据、零逻辑，门禁与 profiles/default.toml 完全同一套（ADR-0012 裁定 5② 查册门；
+# 纯数据、零逻辑，门禁与 rock3-profiles/default.toml 完全同一套（ADR-0012 裁定 5② 查册门；
 # 机型集 pin 在 rr-registry 契约测试，新增/删除本文件须同批改那条 pin 与形状测试）。
 #
 # 形态语义（ADR-0029 裁定 1）：Pi 4B 是**独立整机**——rrd + 六模块全部跑在本机，
@@ -31,7 +31,7 @@ hal_backend = "linux"
 [platform]
 # 完整 Linux 底座 + 六模块全跑在 Pi 上 = host 档（ADR-0018 修订 1）。
 tier = "host"
-# 平台事实表外键（§4.6）：hardware/soc/raspberry-pi-4.toml。
+# 平台事实表外键（§4.6）：rock3-hardware/soc/raspberry-pi-4.toml。
 chip = "raspberry-pi-4"
 
 [supplies]
@@ -113,7 +113,7 @@ mux_group = []
 
 [[pin]]
 # SSD1306 OLED：i2c1（GPIO2/3）7-bit 从地址 0x3C，派生 i2c_bus=1 + oled_addr=0x3c
-# （W5-3 显示面换装；型号词外键 → contracts/capability/devices.toml 的 SSD1306 行）。
+# （W5-3 显示面换装；型号词外键 → rock3-contracts/capability/devices.toml 的 SSD1306 行）。
 role = "ui.face.i2c"
 controller = "i2c1"
 addr = "0x3c"

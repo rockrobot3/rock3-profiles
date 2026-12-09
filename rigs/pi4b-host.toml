@@ -1,15 +1,15 @@
 # RockRobot3 装配单：pi4b-host 机型（N44：Pi 4B 独立 host-only）
-# 纯数据、零逻辑，门禁与 profiles/default.toml 完全同一套（ADR-0012 裁定 5② 查册门；
+# 纯数据、零逻辑，门禁与 rock3-profiles/default.toml 完全同一套（ADR-0012 裁定 5② 查册门；
 # 机型集 pin 在 rr-registry contract.rs，新增/删除本文件须同批改那条 pin）。
 #
-# 形态语义（docs/process/dev/0.0.8/0.0.8版本通用底座三平台验证计划.md §9 / 批N43 §3）：
+# 形态语义（rock3-docs/process/dev/0.0.8/0.0.8版本通用底座三平台验证计划.md §9 / 批N43 §3）：
 # Pi 4B 自己跑完整 Linux 底座，**不依赖任何外部板**。与
 # pi4b-host-esp32-classic / -s3 的差别是“末梢在哪”：
 #   - 本档没有外部板，故没有板侧十一键与 rr3.set_bindings 注入面；
-#   - 本地显示面 = MAX7219 双位级联点阵（SPI0 CE0，与 profiles/distro.toml 同格同值）；
+#   - 本地显示面 = MAX7219 双位级联点阵（SPI0 CE0，与 rock3-profiles/distro.toml 同格同值）；
 #   - 本地回放面 = USB 声卡（C-Media "Device"，按 CARD 名不钉卡号）；
 #   - 本机没有麦克风/舵机/OLED 的宿主角色：OLED 与双轴舵机是 pi4b-board
-#     （板端点）+ tools/firmware/pi-periph-base 的末梢面（W4/W6），不进本档；
+#     （板端点）+ rock3-tools/firmware/pi-periph-base 的末梢面（W4/W6），不进本档；
 #     audio.capture/vad 与 act.servo 如实不启用，不用虚构配置讨好装载门。
 # schema_version = 5（与 default/distro 同版：[runtime] 段必填，缺即红）。
 
@@ -30,7 +30,7 @@ hal_backend = "linux"
 [platform]
 # host 档（ADR-0018 修订 1）：完整 Linux 底座 + 本机模块全跑在 Pi 上。
 tier = "host"
-# 平台事实表外键（§4.6）：hardware/soc/raspberry-pi-4.toml。
+# 平台事实表外键（§4.6）：rock3-hardware/soc/raspberry-pi-4.toml。
 chip = "raspberry-pi-4"
 
 [supplies]

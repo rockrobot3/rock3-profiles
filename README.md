@@ -2,7 +2,7 @@
 
 本目录是"这台机器启用哪些能力、绑定到哪些件"的**纯数据**真值：零逻辑、零代码路径。
 装载期由 rrd `--profile` 读取并逐格校验（缺格点名拒启动，fail-closed）；形状与
-在册性由 `base/runtime/services/rr-registry/tests/contract/profile_*.rs` 钉死——新增/删除
+在册性由 `rock3-base/runtime/services/rr-registry/tests/contract/profile_*.rs` 钉死——新增/删除
 一份装配单必须同批改那条 pin，否则契约测试红。
 
 ## 名册
@@ -32,18 +32,18 @@
 ## 规则
 
 - 每份装配单顶层带 `machine = "<机型名>"`：rrd 据此定位
-  `hardware/machines/<机型名>.toml` 与 `hardware/machines/axis/`，缺键即拒；命令行
+  `rock3-hardware/machines/<机型名>.toml` 与 `rock3-hardware/machines/axis/`，缺键即拒；命令行
   `--machine <名>` 可覆盖（物理机器 ≠ 装配档名时用）。
 
 - `schema_version = 5`，`[runtime]` 段必填（缺即红）；字段字典唯一真源是
-  [`../base/runtime/services/rr-registry/src/module.schema.toml`](../base/runtime/services/rr-registry/src/module.schema.toml)。
+  [`../rock3-base/runtime/services/rr-registry/src/module.schema.toml`](../rock3-base/runtime/services/rr-registry/src/module.schema.toml)。
 - **段形状**（2026-11-27 批85 十份逐份对表）：`[runtime]`（必填）→ `[platform]` →
   `[supplies]`（含 `[[supplies.domain]]` / `[supplies.budget]`）→ `[bindings]` →
   `[hardware]`（含 `[[pin]]`）→ `[enabled_slots]` → `[slots]`；**唯一可缺的段是 `[os]`**：
   它的 route 轴是 Linux 底座镜像路线，rtos 档不适用、rrd 装载也只收不读，缺省须在文件里
   写明理由（两份 MCU 装配单都这么写）。除 `[os]` 外任何一段缺失都算形状不合，fail-closed。
-- 能力格坐标唯一真源是 [`../contracts/capability/slots.toml`](../contracts/capability/slots.toml)；装配单只能
+- 能力格坐标唯一真源是 [`../rock3-contracts/capability/slots.toml`](../rock3-contracts/capability/slots.toml)；装配单只能
   引用在册格位，不能自造名字。
 - 每个芯片平台是**独立开发板**，没有主/副板：单板形态各自一份装配单，双板档只作台架。
 - 部署档选择（哪份装配单装到哪台机器）见
-  [`../docs/design/模块设计索引.md`](../docs/docs-rock/design/模块设计索引.md) 与 `docs/process/dev` 对应批次。
+  [`../rock3-docs/design/模块设计索引.md`](../rock3-docs/docs-rock/design/模块设计索引.md) 与 `rock3-docs/process/dev` 对应批次。

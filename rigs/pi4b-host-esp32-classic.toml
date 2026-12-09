@@ -1,10 +1,10 @@
 # RockRobot3 装配单：pi4b-host-esp32-classic 机型（W2/T1：Pi 4B 当宿主 × ESP32 classic 板）
-# 纯数据、零逻辑，门禁与 profiles/default.toml 完全同一套（ADR-0012 裁定 5② 查册门；
+# 纯数据、零逻辑，门禁与 rock3-profiles/default.toml 完全同一套（ADR-0012 裁定 5② 查册门；
 # 机型集 pin 在 rr-registry contract.rs，新增/删除本文件须同批改那条 pin）。
-# 形态语义（docs/process/dev/0.0.8/0.0.8版本通用底座三平台验证计划.md §7）：Pi 跑完整 Linux 底座 +
+# 形态语义（rock3-docs/process/dev/0.0.8/0.0.8版本通用底座三平台验证计划.md §7）：Pi 跑完整 Linux 底座 +
 # 五模块，ESP32 classic 板只做末梢（I2S 双麦 / LEDC 双轴 / I2C OLED / UART2 桥链）。
 # 与 esp32-mini/distro 的关键差别：
-#   1. 外设物理真值分两处：**板侧**十一键在 [hardware]（与 profiles/esp32-mini.toml 逐值
+#   1. 外设物理真值分两处：**板侧**十一键在 [hardware]（与 rock3-profiles/esp32-mini.toml 逐值
 #      对齐，经 rr3.set_bindings 注入板侧）；**Pi 本机唯一的本地外设**是 MAX7219 双位
 #      级联点阵（链④真件档，2026-10-15 实测，SPI0 CE0），故只留一条 [[pin]] ui.face.spi。
 #      舵机/OLED/麦仍在板上，Pi 不直连（host 档派生器只认主机词形
@@ -38,7 +38,7 @@ servo_backend = "esp32"
 [platform]
 # host 档（ADR-0018 修订 1）：完整 Linux 底座 + 五模块全跑在 Pi 上。
 tier = "host"
-# 平台事实表外键（§4.6）：hardware/soc/raspberry-pi-4.toml（BCM2711 演练实例，
+# 平台事实表外键（§4.6）：rock3-hardware/soc/raspberry-pi-4.toml（BCM2711 演练实例，
 # 真机对账项进 status.md 敞口）。[controller_wordform] 四键在册，host 档派生前件成立。
 chip = "raspberry-pi-4"
 
@@ -123,7 +123,7 @@ link_ifname = "wlan0"
 # ESP32 外设桥 UART 设备路径（Pi pin8=GPIO14→classic GPIO13, pin10=GPIO15→classic GPIO3）。
 periph_uart = "/dev/ttyAMA0"
 
-# 板侧十一键：与 profiles/esp32-mini.toml 逐值对齐（classic 板同一块硬件、同一线束）。
+# 板侧十一键：与 rock3-profiles/esp32-mini.toml 逐值对齐（classic 板同一块硬件、同一线束）。
 # 消费语义 = 板侧装配对账锚（键位语义见 esp32-mini 头注，此处不重复）；非 [pins]
 # 派生面，故 host 档可直给且不触门 n。
 i2c_sda = "21"
@@ -140,7 +140,7 @@ cred_store = "nvs:rr3"
 
 # Pi 本机唯一的本地外设绑定：MAX7219 双位级联点阵（链④真件档，2026-10-15 实测）。
 # spidev0 = 总线 0、channel 0 = 片选 0，装载期派生 spi_device="/dev/spidev0.0"；
-# 接线 4：DIN=脚19/CS=脚24/CLK=脚23（与 profiles/distro.toml 同格同值）。
+# 接线 4：DIN=脚19/CS=脚24/CLK=脚23（与 rock3-profiles/distro.toml 同格同值）。
 [[pin]]
 role = "ui.face.spi"
 controller = "spidev0"

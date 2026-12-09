@@ -1,11 +1,11 @@
 # RockRobot3 装配单：pi4b-host-esp32s3 机型（W2/T2：Pi 4B 当宿主 × ESP32-S3 N16R8 板）
-# 纯数据、零逻辑，门禁与 profiles/default.toml 完全同一套（ADR-0012 裁定 5② 查册门；
+# 纯数据、零逻辑，门禁与 rock3-profiles/default.toml 完全同一套（ADR-0012 裁定 5② 查册门；
 # 机型集 pin 在 rr-registry contract.rs，新增/删除本文件须同批改那条 pin）。
 # 形态语义：Pi 跑完整 Linux 底座 + 五模块，ESP32-S3 板只做末梢（I2S 双麦 / LEDC 双轴 /
 # I2C OLED / UART2 桥链）。
 # 与 pi4b-host-esp32-classic 的**唯一差异是板侧线束**：S3 N16R8 的 GPIO26–37 被
 # 16MB Flash + 8MB Octal PSRAM 占用，classic 的 26/27/32/33/34 全部不可用；板侧
-# 十一键整体换 S3 真值（与 profiles/esp32s3-mini.toml 逐值对齐）：
+# 十一键整体换 S3 真值（与 rock3-profiles/esp32s3-mini.toml 逐值对齐）：
 #   UART2 41/42、I2C0 8/9、LEDC 4/5、I2S0 6/15/7、ADC 1。
 # 宿主侧（[os]/[platform]/[supplies]/[bindings]/[[pin]]）与 classic 档同源同值——
 # Pi 本机硬件与线束未变；板侧真值只走 [hardware] 桥注入（非 [pins] 派生面）。
@@ -34,7 +34,7 @@ servo_backend = "esp32"
 [platform]
 # host 档（ADR-0018 修订 1）：完整 Linux 底座 + 五模块全跑在 Pi 上。
 tier = "host"
-# 平台事实表外键（§4.6）：hardware/soc/raspberry-pi-4.toml。
+# 平台事实表外键（§4.6）：rock3-hardware/soc/raspberry-pi-4.toml。
 chip = "raspberry-pi-4"
 
 [supplies]
@@ -99,7 +99,7 @@ alsa_device = "plughw:CARD=Device"
 link_ifname = "wlan0"
 periph_uart = "/dev/ttyAMA0"
 
-# 板侧十一键：与 profiles/esp32s3-mini.toml 逐值对齐（S3 N16R8 同一线束）。
+# 板侧十一键：与 rock3-profiles/esp32s3-mini.toml 逐值对齐（S3 N16R8 同一线束）。
 # 消费语义 = 板侧装配对账锚（键位语义见 esp32s3-mini 头注，此处不重复）；非 [pins]
 # 派生面，故 host 档可直给且不触门 n。
 i2c_sda = "8"
