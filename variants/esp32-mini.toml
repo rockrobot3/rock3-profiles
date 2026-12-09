@@ -153,7 +153,7 @@ mux_group = []
 
 [[pin]]
 # tilt（俯仰）轴（LEDC0 通道 1、信号脚 33——main.rs channel1/gpio33 与 board.rs
-# 引脚真值段同源；批N3 件五：rock3-hardware/esp32-mini/axis/tilt.toml 的外键对账对象，
+# 引脚真值段同源；批N3 件五：rock3-hardware/machines/axis/esp32-mini-tilt.toml 的外键对账对象，
 # 板侧双轴收敛时补齐，instance=tilt 与档案 pin 末段对账）。
 role = "act.axis.pwm"
 instance = "tilt"
