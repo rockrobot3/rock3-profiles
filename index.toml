@@ -67,3 +67,10 @@ kind = "variant"
 mode = "rtos"
 machine = "esp32-mini"
 file = "variants/esp32-mini.toml"
+
+[[profile]]
+name = "spacemit-k1"
+kind = "reference"
+mode = "host"
+machine = "spacemit-k1"
+file = "reference/spacemit-k1.toml"

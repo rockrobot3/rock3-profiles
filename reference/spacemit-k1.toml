@@ -1,0 +1,92 @@
+# RockRobot3 装配单：spacemit-k1 机型（K1 数据面演练参考档，平台册 §1 接入第 0 步）。
+# 纯数据、零逻辑，门禁与 rock3-profiles/reference/default.toml 完全同一套（ADR-0012
+# 裁定 5② 查册门；机型集 pin 在 rr-registry contract.rs，新增/删除本文件须同批改那条 pin）。
+#
+# **状态：演练实例（真板未到）**。落册命题不是"K1 已可装机"，而是"数据面缺口是
+# 接入第 0 步"（spacemit-k1-k3.md §1 裁定）：平台事实表（soc/spacemit-k1.toml）
+# 只有被装配单 [platform].chip 引用才进装载门（校验③④⑤⑧ fail-closed 真判），
+# 没有档 = 表是死数据。本档把那条装载链真跑起来（rrd drill + CI 全集层形状 pin）。
+#
+# 形态语义：K1 跑完整 Linux 底座 = host 档（ADR-0018 修订 1），riscv64gc gnu 档
+# 交叉面已实锤（platforms 的 cross/riscv-image/publish 三腿）。格位面**只走软件层**
+# ——cognition 四格（rr3-brain，纯软件无末梢）；net.wifi（link_ifname 待真板实测）、
+# act/audio/ui（引脚与外设末梢待真板）**如实不启用，不用虚构配置讨好装载门**
+# （pi4b-host 同判读）。真板到货后按实录扩充 faces/bindings/[[pin]]。
+#
+# schema_version = 5（与 default 同版：[runtime] 段必填，缺即红）。
+
+schema_version = 5
+machine = "spacemit-k1"
+
+[os]
+route = "distro" # K1 跑 riscv64 运行镜像（build-riscv-image.sh，发行版快路轨）
+
+[runtime]
+# rrd 自身运维参数（批N5 件二，F-30）：与 default 同源同值。
+log_ring_cap = 512
+# P0-3 根因门：HAL 后端必须进装配单显式数据。host 档全局 = linux（K1 跑主线
+# Linux，sysfs 词形与 RK3566 同构——soc 表 [controller_wordform] 的背书口径）；
+# 本档无 [[pin]] 末梢，派生集空，linux 后端不被实例化（装载门不拒）。
+hal_backend = "linux"
+
+[platform]
+# 平台档位（ADR-0018 修订 1 三档）：完整 Linux 底座 + 本机模块全跑在 K1 上。
+tier = "host"
+# 平台事实表外键（§4.6，批N1 基-22）：校验③④⑤⑧按它选 rock3-hardware/soc/
+# spacemit-k1.toml（演练实例——装载门 fail-closed 真判七键封闭，批918 落册）。
+chip = "spacemit-k1"
+
+[supplies]
+# 平台供给声明（ADR-0018 修订 4 ② 看门狗三键 + 修订 2 ③ 时序预算位三键）：
+# 与 default 同口径。watchdog_feeder = "rrd"（host 档平台看门狗由 rrd 喂）。
+watchdog_present = true
+watchdog_timeout_ms = 15000
+watchdog_feeder = "rrd"
+tick_period_ms = 200
+tick_jitter_ms = 100
+safety_core_interval_ms = 1000
+
+# [[supplies.domain]] 电力网络声明（第七供给位）：最小事实集 = rail5v 单域——
+# K1 板电源形态未定（USB-C / DC 均可能，boards/spacemit-k1.toml 同判读），
+# 阈值/额定为**声明预算位**（演练实例，待真板与万用表），armed=false
+# （未标定即不武装，§3.1 降级语义），绑定引用位无对象显式写 "none"。
+[[supplies.domain]]
+name = "rail5v"
+nominal_mv = 5000
+mild_mv = 4600
+severe_mv = 4400
+current_cap_ma = 3000
+sense = "none"
+current_sense = "none"
+switch = "none"
+switchable = false
+armed = false
+evidence = "none"
+max_age_ms = 0
+
+# [supplies.budget]：host 档校验⑩不适用，"合法不适用"显式写 true（F-6）。
+[supplies.budget]
+not_applicable = true
+
+[bindings]
+# 只绑定本档真实启用的格位：认知四格（rr3-brain，纯软件无末梢）。真板末梢面
+# （act/audio/ui/net）如实不启用——不虚构引脚与链路真值（头注形态语义）。
+"cognition.dialog" = "rr3-brain"
+"cognition.asr" = "rr3-brain"
+"cognition.llm" = "rr3-brain"
+"cognition.tts" = "rr3-brain"
+
+[enabled_slots]
+# 本机启用的格位集合（与 [bindings]/[slots] present 三处一致）：brain 单模块；
+# act/sense/connect/interact 无末梢或链路真值，不启用（头注形态语义）。
+rr3-brain = ["cognition.dialog", "cognition.asr", "cognition.llm", "cognition.tts"]
+
+[slots]
+# 本机物理在位格位声明（升序）：四格，与 [bindings] 键集逐项一致；
+# 基础层恒在位，不进本声明。
+present = [
+    "cognition.asr",
+    "cognition.dialog",
+    "cognition.llm",
+    "cognition.tts",
+]
