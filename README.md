@@ -45,5 +45,4 @@
 - 能力格坐标唯一真源是 [`../rock3-contracts/capability/slots.toml`](../rock3-contracts/capability/slots.toml)；装配单只能
   引用在册格位，不能自造名字。
 - 每个芯片平台是**独立开发板**，没有主/副板：单板形态各自一份装配单，双板档只作台架。
-- 部署档选择（哪份装配单装到哪台机器）见
-  [`../rock3-docs/design/模块设计索引.md`](../rock3-docs/docs-rock/design/模块设计索引.md) 与 `rock3-docs/process/dev` 对应批次。
+- 部署档选择（哪份装配单装到哪台机器）由内部文档叶维护；本仓只声明装配单事实。

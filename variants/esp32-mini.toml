@@ -1,13 +1,13 @@
 # RockRobot3 装配单：esp32-mini 机型（F-B 桥接微型形态，0.0.5 批K R3-D6 第二形态样例）
 # 纯数据、零逻辑，门禁与 rock3-profiles/default.toml 完全同一套（ADR-0012 裁定 5② 查册门；
 # 机型集 pin 在 rr-registry contract.rs，新增/删除本文件须同批改那条 pin，C2 判据）。
-# 形态语义（rock3-docs/design/模块设计索引.md §10 F-B 行，理由以该行为准）：三格微型形态，
+# 形态语义（内部设计文档模块设计索引 §10 F-B 行）：三格微型形态，
 # 经桥上灌——只启用 audio.capture / audio.vad（rr3-sense）与 act.servo（rr3-act）；
 # 不启用 net.*（桥就是它的链路）、cognition.*（认知在 host）、ui.face/audio.playback
 # （无屏无喇叭）。证明的命题："裁剪 = 改数据"——本文件只加数据，件码、对外主题、
 # rock3-contracts/capability/slots.toml 一律零改动（功能守恒红线）。
 # 板侧必须自己守住：限位 / 时限 / 饱和通告在板侧跑（桥断仍守护——"经桥不等于把安全
-# 托付给网络"的硬判据，见模块设计索引 §10）。板侧真跑的触发条件 = 0.0.7 轻承载档
+# 托付给网络"的硬判据，见内部设计文档 §10）。板侧真跑的触发条件 = 0.0.7 轻承载档
 # 真板（ESP32-S3 硬件已齐，0.0.6 §5.4 BOM），本版只做装配演练
 # （rrd profile.rs 的 rr3_profile_boot_inputs 正例 + contract.rs 形状 pin）。
 
@@ -166,7 +166,7 @@ failsafe = "release"
 mux_group = []
 
 [enabled_slots]
-# 模块 → 本形态启用的格位集合。裁剪自检三问（模块设计索引 §10）逐条在案：
+# 模块 → 本形态启用的格位集合。裁剪自检三问（内部设计文档模块设计索引 §10）逐条在案：
 # ① 被裁格里无人依赖（net.* 桥即链路、cognition.* 认知在 host、ui/audio.playback 无屏无喇叭）；
 # ② 被裁主题的申报面批J C14 已收（asr/text、dialog/turn 置 retired，订阅撤申报）；
 # ③ 安全核仍在板侧（act 反射环 rr-core::control 可达，不托付桥）。
