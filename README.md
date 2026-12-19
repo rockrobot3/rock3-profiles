@@ -17,10 +17,13 @@
 | `rigs/` | `rig` | 台架编排档（宿主 + 板端点 + 双板） |
 | `variants/` | `variant` | 发行版快路与裁剪变体 |
 
+`index.toml` 现登记 **10 份**装配单（reference 2 / product 2 / rig 4 / variant 2）：
+
 | 文件 | 形态 | mode | 说明 |
 |---|---|---|---|
-| `reference/default.toml` | RK3566 参考机 | host | 16 条绑定（body 12 + cognition 4）+ faces 6 模块，全绑定基线 |
-| `variants/distro.toml` | 发行版快路 | host | 只绑 body 12；cognition 4 格缺位恰等于 brain provides 全集 |
+| `reference/default.toml` | RK3566 参考机 | host | 13 条绑定（body 9 + cognition 4），六模块全启用，全绑定基线 |
+| `reference/spacemit-k1.toml` | 进迭时空 K1 演练档 | host | 4 条绑定（cognition 4），只启 rr3-brain；body/外设末梢待真板，不虚构配置 |
+| `variants/distro.toml` | 发行版快路 | host | 13 条绑定（body 9 + cognition 4），与 default 同绑定面，硬件值按发行版档 |
 | `rigs/pi4b-host.toml` | Pi 宿主 | host | 本机回放 + 显示 + WiFi + 认知；无 capture/vad/servo |
 | `products/pi4b-solo.toml` | **Pi 4B 单板全链** | host | 本机麦、本机声卡、本机 pan 舵机、本机 OLED；独立整机 |
 | `rigs/pi4b-board.toml` | Pi 当板端点 | rtos | rtos 双轴档，经桥与宿主配合（双板台架形态） |
