@@ -74,3 +74,10 @@ kind = "reference"
 mode = "host"
 machine = "spacemit-k1"
 file = "reference/spacemit-k1.toml"
+
+[[profile]]
+name = "spacemit-k3"
+kind = "reference"
+mode = "host"
+machine = "spacemit-k3"
+file = "reference/spacemit-k3.toml"

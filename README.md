@@ -17,12 +17,13 @@
 | `rigs/` | `rig` | 台架编排档（宿主 + 板端点 + 双板） |
 | `variants/` | `variant` | 发行版快路与裁剪变体 |
 
-`index.toml` 现登记 **10 份**装配单（reference 2 / product 2 / rig 4 / variant 2）：
+`index.toml` 现登记 **11 份**装配单（reference 3 / product 2 / rig 4 / variant 2）：
 
 | 文件 | 形态 | mode | 说明 |
 |---|---|---|---|
 | `reference/default.toml` | RK3566 参考机 | host | 13 条绑定（body 9 + cognition 4），六模块全启用，全绑定基线 |
 | `reference/spacemit-k1.toml` | 进迭时空 K1 演练档 | host | 4 条绑定（cognition 4），只启 rr3-brain；body/外设末梢待真板，不虚构配置 |
+| `reference/spacemit-k3.toml` | 进迭时空 K3 骨架/演练档 | host | 4 条绑定（cognition 4），只启 rr3-brain；body/外设末梢待真板，不虚构配置 |
 | `variants/distro.toml` | 发行版快路 | host | 13 条绑定（body 9 + cognition 4），与 default 同绑定面，硬件值按发行版档 |
 | `rigs/pi4b-host.toml` | Pi 宿主 | host | 本机回放 + 显示 + WiFi + 认知；无 capture/vad/servo |
 | `products/pi4b-solo.toml` | **Pi 4B 单板全链** | host | 本机麦、本机声卡、本机 pan 舵机、本机 OLED；独立整机 |
@@ -40,7 +41,7 @@
 
 - `schema_version = 5`，`[runtime]` 段必填（缺即红）；字段字典唯一真源是
   [`../rock3-base/runtime/services/rr-registry/src/module.schema.toml`](../rock3-base/runtime/services/rr-registry/src/module.schema.toml)。
-- **段形状**（2026-11-27 批85 十份逐份对表）：`[runtime]`（必填）→ `[platform]` →
+- **段形状**（2026-11-27 批85 逐份对表，现随新增档同步）：`[runtime]`（必填）→ `[platform]` →
   `[supplies]`（含 `[[supplies.domain]]` / `[supplies.budget]`）→ `[bindings]` →
   `[hardware]`（含 `[[pin]]`）→ `[enabled_slots]` → `[slots]`；**唯一可缺的段是 `[os]`**：
   它的 route 轴是 Linux 底座镜像路线，rtos 档不适用、rrd 装载也只收不读，缺省须在文件里
@@ -48,4 +49,6 @@
 - 能力格坐标唯一真源是 [`../rock3-contracts/capability/slots.toml`](../rock3-contracts/capability/slots.toml)；装配单只能
   引用在册格位，不能自造名字。
 - 每个芯片平台是**独立开发板**，没有主/副板：单板形态各自一份装配单，双板档只作台架。
+- **未在册/评估中**：ESP32 系列扩展（C3/C6/S2 等）与树莓派同族（Pi 5 等）当前无装配单，
+  不套用既有档位；评估立项后另建对应档与形状 pin。
 - 部署档选择（哪份装配单装到哪台机器）由内部文档叶维护；本仓只声明装配单事实。
