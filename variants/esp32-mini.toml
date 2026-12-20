@@ -1,5 +1,5 @@
 # RockRobot3 装配单：esp32-mini 机型（F-B 桥接微型形态，0.0.5 批K R3-D6 第二形态样例）
-# 纯数据、零逻辑，门禁与 rock3-profiles/default.toml 完全同一套（ADR-0012 裁定 5② 查册门；
+# 纯数据、零逻辑，门禁与 rock3-profiles/reference/default.toml 完全同一套（ADR-0012 裁定 5② 查册门；
 # 机型集 pin 在 rr-registry contract.rs，新增/删除本文件须同批改那条 pin，C2 判据）。
 # 形态语义（内部设计文档模块设计索引 §10 F-B 行）：三格微型形态，
 # 经桥上灌——只启用 audio.capture / audio.vad（rr3-sense）与 act.servo（rr3-act）；

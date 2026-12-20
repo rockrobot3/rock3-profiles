@@ -1,5 +1,5 @@
 # RockRobot3 装配单：pi4b-solo 机型（Pi 4B 单板全链，W5-1）
-# 纯数据、零逻辑，门禁与 rock3-profiles/default.toml 完全同一套（ADR-0012 裁定 5② 查册门；
+# 纯数据、零逻辑，门禁与 rock3-profiles/reference/default.toml 完全同一套（ADR-0012 裁定 5② 查册门；
 # 机型集 pin 在 rr-registry 契约测试，新增/删除本文件须同批改那条 pin 与形状测试）。
 #
 # 形态语义（ADR-0029 裁定 1）：Pi 4B 是**独立整机**——rrd + 六模块全部跑在本机，

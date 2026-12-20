@@ -1,5 +1,5 @@
 # RockRobot3 装配单：esp32s3-mini 机型（ESP32-S3 N16R8 微型形态，W1/T2）
-# 纯数据、零逻辑，门禁与 rock3-profiles/esp32-mini.toml 完全同一套（ADR-0012 裁定 5②
+# 纯数据、零逻辑，门禁与 rock3-profiles/variants/esp32-mini.toml 完全同一套（ADR-0012 裁定 5②
 # 查册门；机型集 pin 在 rr-registry contract.rs，新增/删除本文件须同批改那条 pin）。
 #
 # 与 esp32-mini 的**唯一差异是芯片与线束**：形态语义（三格微型形态 F-B）、bindings、
