@@ -120,7 +120,8 @@ not_applicable = true
 # 采集当前走 ESP32 双麦（RR3_HAL_AUDIO_BACKEND=esp32），voiceHAT 仅作历史档。
 alsa_device = "plughw:CARD=Device"
 link_ifname = "wlan0"
-# ESP32 外设桥 UART 设备路径（Pi pin8=GPIO14→classic GPIO13, pin10=GPIO15→classic GPIO3）。
+# ESP32 外设桥 UART 设备路径（三线 UART：Pi pin8=GPIO14(TX)→classic GPIO19(RX)，
+# pin10=GPIO15(RX)→classic GPIO18(TX)，GND↔GND；与 [hardware] uart2_tx/rx=18/19 同源）。
 periph_uart = "/dev/ttyAMA0"
 
 # 板侧十一键：与 rock3-profiles/variants/esp32-mini.toml 逐值对齐（classic 板同一块硬件、同一线束）。

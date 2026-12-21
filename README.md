@@ -43,9 +43,13 @@
   [`../rock3-base/runtime/services/rr-registry/src/module.schema.toml`](../rock3-base/runtime/services/rr-registry/src/module.schema.toml)。
 - **段形状**（2026-11-27 批85 逐份对表，现随新增档同步）：`[runtime]`（必填）→ `[platform]` →
   `[supplies]`（含 `[[supplies.domain]]` / `[supplies.budget]`）→ `[bindings]` →
-  `[hardware]`（含 `[[pin]]`）→ `[enabled_slots]` → `[slots]`；**唯一可缺的段是 `[os]`**：
-  它的 route 轴是 Linux 底座镜像路线，rtos 档不适用、rrd 装载也只收不读，缺省须在文件里
-  写明理由（两份 MCU 装配单都这么写）。除 `[os]` 外任何一段缺失都算形状不合，fail-closed。
+  `[hardware]`（含 `[[pin]]`）→ `[enabled_slots]` → `[slots]`。**可缺的段以 rrd 解析器真值为准**：
+  `[os]` 解析器不读（route 轴是 Linux 底座镜像路线，rtos 档不适用，缺省须在文件里写明理由，
+  两份 MCU 装配单都这么写）；`[hardware]` 可选（`rrd/src/profile/parse/hardware.rs`：纯 sim /
+  无硬件格形态可不给，如 `reference/spacemit-k1.toml`、`reference/spacemit-k3.toml` 只走
+  cognition 四格软件面）；`[[pin]]` 亦可选（`parse/pins.rs`：无物理引脚绑定的形态不给）。
+  除上述外，`[runtime]` / `[platform]` / `[supplies]`（含 domain 与 budget）/ `[bindings]` /
+  `[enabled_slots]` / `[slots]` 缺失均算形状不合，fail-closed。
 - 能力格坐标唯一真源是 [`../rock3-contracts/capability/slots.toml`](../rock3-contracts/capability/slots.toml)；装配单只能
   引用在册格位，不能自造名字。
 - 每个芯片平台是**独立开发板**，没有主/副板：单板形态各自一份装配单，双板档只作台架。
